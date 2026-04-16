@@ -1,4 +1,3 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
@@ -14,23 +13,81 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# 🛒 SHOP.CO - Modern E-Commerce Platform
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+![Next.js](https://img.shields.io/badge/Next.js-14+-black?style=for-the-badge&logo=next.js)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+SHOP.CO is a fully responsive, high-performance e-commerce frontend built with Next.js App Router, Tailwind CSS, and TypeScript. It features a modern design inspired by top-tier fashion brands, seamless mobile interactions, and global state management for the shopping cart.
 
-## Learn More
+## ✨ Key Features
 
-To learn more about Next.js, take a look at the following resources:
+* **Responsive Design & Mobile-First Approach:** Flawless transitions between desktop grids and responsive mobile carousels (`55vw` dynamic sizing).
+* **Custom Drag-to-Scroll Carousels:** Mouse and touch-friendly horizontal carousels with hidden scrollbars for product lists and customer reviews.
+* **Dynamic Data Fetching:** Integrates with the [FakeStore API](https://fakestoreapi.com/) using Next.js Incremental Static Regeneration (ISR) to ensure lightning-fast load times.
+* **Smart Pricing Logic:** Dynamic discount badge rendering (simulating real-world sales events) mapped programmatically.
+* **Global State Management:** Fully functional shopping cart utilizing React Context API to add, remove, and adjust item quantities with instant UI updates.
+* **Optimized Assets:** Implements native HTML standard images configured for mobile-safe external URL loading, preventing Next.js domain block errors.
+* **Clean Architecture:** Component-based architecture with strong separation of concerns, ensuring highly readable and maintainable code.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* **Framework:** Next.js (App Router)
+* **Language:** TypeScript
+* **Styling:** Tailwind CSS
+* **Icons:** Heroicons & Font Awesome
+* **API:** FakeStore API
 
-## Deploy on Vercel
+## 🚀 Getting Started
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Follow these steps to set up the project locally on your machine.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Prerequisites
+
+Ensure you have the following installed:
+* [Node.js](https://nodejs.org/en/) (v18.0.0 or higher)
+* npm, yarn, or pnpm
+
+### Installation
+
+1.  **Clone the repository**
+    ```bash
+    git clone [https://github.com/your-username/shop-co-ecommerce.git](https://github.com/your-username/shop-co-ecommerce.git)
+    cd shop-co-ecommerce
+    ```
+
+2.  **Install dependencies**
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
+
+3.  **Run the development server**
+    ```bash
+    npm run dev
+    ```
+
+4.  **Open the app**
+    Navigate to [http://localhost:3000](http://localhost:3000) in your browser to see the application running.
+
+## 📂 Project Structure
+
+```text
+📦 shop-co-ecommerce
+ ┣ 📂 app
+ ┃ ┣ 📂 cart
+ ┃ ┃ ┗ 📜 page.tsx          # Shopping Cart Page
+ ┃ ┣ 📜 globals.css         # Global styles & hidden scrollbar classes
+ ┃ ┣ 📜 layout.tsx          # Root layout & Font Awesome CDN
+ ┃ ┗ 📜 page.tsx            # Main Homepage (Hero, Products, Reviews)
+ ┣ 📂 components
+ ┃ ┣ 📜 Footer.tsx          # Connected global footer
+ ┃ ┣ 📜 Navbar.tsx          # Responsive navigation & search form
+ ┃ ┗ 📜 ProductCard.tsx     # Reusable product component with discount logic
+ ┣ 📂 context
+ ┃ ┗ 📜 CartContext.tsx     # Global cart state management
+ ┣ 📂 types
+ ┃ ┗ 📜 index.ts            # TypeScript interfaces (Product, CartItem, etc.)
+ ┗ 📜 tailwind.config.ts    # Tailwind theme and plugin configuration
