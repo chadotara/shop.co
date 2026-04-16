@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import ProductCard from "@/src/Components/ProductCard"; // Use "@/src/components..." if your folder is named src
-import { Product } from "@/src/types";
+import ProductCard from "@/src/Components/ProductCard"; // Change to @/src/components... if using src folder
+import { Product } from "@/src/types"; // Change to @/src/types if using src folder
 import Link from "next/link";
 
 const REVIEWS = [
@@ -140,33 +140,31 @@ export default function Home() {
         <span>Versace</span> <span>Zara</span> <span>Gucci</span> <span>Prada</span> <span>Calvin Klein</span>
       </div>
 
-      {/* New Arrivals (MOBILE CAROUSEL / DESKTOP GRID) */}
+      {/* New Arrivals (FIXED FOR MOBILE VIEW) */}
       <section id="new-arrivals" className="max-w-7xl mx-auto px-4 py-16 scroll-mt-20">
         <h2 className="text-3xl sm:text-5xl font-black text-center mb-12 uppercase tracking-tighter text-black">
           New Arrivals
         </h2>
-        {/* Changed to flex on mobile, grid on sm+ */}
         <div className="flex sm:grid overflow-x-auto sm:overflow-visible sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {products.slice(0, 4).map((p) => (
-            <div key={p.id} className="min-w-[240px] shrink-0 sm:min-w-0 sm:shrink snap-start">
+            <div key={p.id} className="w-[55vw] min-w-[160px] max-w-[240px] shrink-0 sm:w-auto sm:min-w-0 sm:max-w-none sm:shrink snap-start">
               <ProductCard product={p} />
             </div>
           ))}
         </div>
-        <div className="text-center mt-10  border-b border-gray-200 pb-10">
+        <div className="text-center mt-10  border-b border-gray-200 pb-16">
           <button className="px-16 py-3 border border-gray-200 rounded-full text-black font-medium hover:bg-gray-50 transition w-full sm:w-auto">View All</button>
         </div>
       </section>
 
-      {/* Top Selling (MOBILE CAROUSEL / DESKTOP GRID) */}
+      {/* Top Selling (FIXED FOR MOBILE VIEW) */}
       <section id="top-selling" className="max-w-7xl mx-auto px-4 pb-16 scroll-mt-20">
         <h2 className="text-3xl sm:text-5xl font-black text-center mb-12 uppercase tracking-tighter text-black">
           Top Selling
         </h2>
-        {/* Changed to flex on mobile, grid on sm+ */}
         <div className="flex sm:grid overflow-x-auto sm:overflow-visible sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          {products.slice(15, 19).map((p) => (
-            <div key={p.id} className="min-w-[240px] shrink-0 sm:min-w-0 sm:shrink snap-start">
+          {products.slice(14, 18).map((p) => (
+            <div key={p.id} className="w-[55vw] min-w-[160px] max-w-[240px] shrink-0 sm:w-auto sm:min-w-0 sm:max-w-none sm:shrink snap-start">
               <ProductCard product={p} />
             </div>
           ))}
@@ -185,19 +183,19 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             <div className="md:col-span-1 h-[200px] sm:h-[280px] relative rounded-[20px] overflow-hidden bg-white group">
               <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" className="absolute inset-0 w-full h-full object-cover object-center opacity-95 group-hover:scale-105 transition duration-500" alt="Casual" />
-              <h3 className="absolute top-6 left-6 text-2xl font-bold text-black bg-white/80 px-3 py-1 rounded-lg">Casual</h3>
+              <h3 className="absolute top-6 left-6 text-2xl font-bold text-black  px-3 py-1 ">Casual</h3>
             </div>
             <div className="md:col-span-2 h-[200px] sm:h-[280px] relative rounded-[20px] overflow-hidden bg-white group">
               <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" className="absolute inset-0 w-full h-full object-cover object-top opacity-95 group-hover:scale-105 transition duration-500" alt="Formal" />
-              <h3 className="absolute top-6 left-6 text-2xl font-bold text-black bg-white/80 px-3 py-1 rounded-lg">Formal</h3>
+              <h3 className="absolute top-6 left-6 text-2xl font-bold text-white  px-3 py-1 ">Formal</h3>
             </div>
             <div className="md:col-span-2 h-[200px] sm:h-[280px] relative rounded-[20px] overflow-hidden bg-white group">
               <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=800&q=80" className="absolute inset-0 w-full h-full object-cover object-top opacity-95 group-hover:scale-105 transition duration-500" alt="Party" />
-              <h3 className="absolute top-6 left-6 text-2xl font-bold text-black bg-white/80 px-3 py-1 rounded-lg">Party</h3>
+              <h3 className="absolute top-6 left-6 text-2xl font-bold text-white  px-3 py-1 ">Party</h3>
             </div>
             <div className="md:col-span-1 h-[200px] sm:h-[280px] relative rounded-[20px] overflow-hidden bg-white group">
               <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=800&q=80" className="absolute inset-0 w-full h-full object-cover object-center opacity-95 group-hover:scale-105 transition duration-500" alt="Gym" />
-              <h3 className="absolute top-6 left-6 text-2xl font-bold text-black bg-white/80 px-3 py-1 rounded-lg">Gym</h3>
+              <h3 className="absolute top-6 left-6 text-2xl font-bold text-black  px-3 py-1 ">Gym</h3>
             </div>
           </div>
         </div>
@@ -211,16 +209,10 @@ export default function Home() {
           </h2>
 
           <div className="flex gap-4 text-2xl">
-            <button
-              onClick={() => scroll("left")}
-              className="text-black hover:text-gray-400 p-2 outline-none"
-            >
+            <button onClick={() => scroll("left")} className="text-black hover:text-gray-400 p-2 outline-none">
               <i className="fa-solid fa-arrow-left"></i>
             </button>
-            <button
-              onClick={() => scroll("right")}
-              className="text-black hover:text-gray-400 p-2 outline-none"
-            >
+            <button onClick={() => scroll("right")} className="text-black hover:text-gray-400 p-2 outline-none">
               <i className="fa-solid fa-arrow-right"></i>
             </button>
           </div>
